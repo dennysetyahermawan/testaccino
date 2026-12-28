@@ -2,21 +2,42 @@
 
 **Testaccino** is a modern cross-platform QA test automation desktop IDE powered by **Playwright** and **Electron**. Visually record web interactions, run real-time **Exploratory Testing**, build reusable & data-driven test suites, test REST/GraphQL APIs with variable chaining, and export executive reports (`.xlsx`, `.html`, `.pdf`, BDD Gherkin, Playwright `.spec.ts`, and CI/CD pipelines).
 
-> **Latest Release:** `v1.3.0` • **Created by:** Yayang Taopik • **Published by:** Appyeay
+> **Latest Release:** [`v1.4.0`](https://github.com/yaytaopik/testaccino/releases/latest) • **Created by:** Yayang Taopik • **Published by:** Appyeay • ☕ **[Support Me & Buy Me a Coffee (Saweria)](https://saweria.co/yaytaopik)**
 
 ---
 
 ## Download Installer (GitHub Releases)
 
-Visit the **[Releases](../../releases/latest)** page and download the installer for your operating system:
+Visit the **[Releases](https://github.com/yaytaopik/testaccino/releases/latest)** page and download the installer for your operating system:
 
 | Platform | Architecture | Installer File | Notes |
 | :--- | :--- | :--- | :--- |
-| **macOS** | Apple Silicon (M1/M2/M3/M4) | `Testaccino-1.3.0-arm64.dmg` / `.zip` | Recommended for modern Macs |
-| **macOS** | Intel | `Testaccino-1.3.0-x64.dmg` / `.zip` | For Intel-based Macs |
-| **macOS** | Universal | `Testaccino-1.3.0-universal.dmg` / `.zip` | Works on both Apple Silicon & Intel |
-| **Windows** | 64-bit (`x64`) | `Testaccino Setup 1.3.0.exe` / `Testaccino 1.3.0.exe` (Portable) | Windows 10 / 11 |
-| **Linux** | 64-bit (`x64`) | `Testaccino-1.3.0.AppImage` / `testaccino_1.3.0_amd64.deb` | Ubuntu, Debian, Fedora, Arch, etc. |
+| **macOS** | Apple Silicon (M1–M4) | `Testaccino-1.4.0-arm64.dmg` | Recommended for modern Macs |
+| **macOS** | Intel | `Testaccino-1.4.0-x64.dmg` | For Intel-based Macs |
+| **Windows** | 64-bit (`x64`) | `Testaccino Setup 1.4.0.exe` | Windows 10 / 11 |
+| **Linux** | 64-bit (`x64`) | `Testaccino-1.4.0.AppImage` | Universal Linux binary |
+| **Linux** | Debian / Ubuntu (`amd64`) | `testaccino_1.4.0_amd64.deb` | Ubuntu, Debian, Linux Mint |
+
+---
+
+## What's New, Improved & Fixed in `v1.4.0`
+
+### ✨ New Features
+- **In-App Batch / Test Suite Scheduler & System Tray:** Automate recurring headless runs by Interval, Daily, Weekly, or 5-field Cron across a Full Project, Folder/Module, or Saved Test Suite, complete with OS Notifications, Slack/Discord/Teams Webhooks, SQLite persistence, and background execution in System Tray.
+- **Web & API Script Mode (CodeMirror 6 + Auto-Sync + Shortcuts):** Directly edit and run Playwright Web scripts and Playwright-style Async API scripts (`Visual Mode` ↔ `Script Mode`) with lazy-loaded CodeMirror 6 autocomplete (`page.`, `request.`, `expect().`, `tc.`, `env.`, `{{VAR}}`), searchable Code Snippets, Save button, and keyboard shortcuts (`Cmd/Ctrl+S`, Undo, Redo, Copy, Paste, `Cmd/Ctrl+/`).
+- **Native Testaccino `tc.*` API Scripting & Inline Script Guide:** Built-in `tc.getVar`, `tc.setVar`, `tc.test`, and `expect` for API **Pre-request** & **Post-response** scripts with a collapsible **`📖 Script Guide (tc.*)`** cheat sheet right inside the editor (plus `pm.*` compatibility shim).
+- **1-Time Manual Login & Auth Session Reuse (CAPTCHA / 2FA / SSO):** Log in manually once inside an interactive browser to pass CAPTCHA, 2FA, OTP, or SSO, then save Cookies & `localStorage` (`auth-session.json`) to reuse across Single Runs, Batch Runs, Data-Driven Loops, and Scheduled runs.
+- **Hidden File Upload (`<input type="file">`) Support:** Automatically resolves hidden or wrapper-nested `<input type="file">` elements during playback without visibility timeouts, complete with 1-click **Browse File** picker in the Step Inspector and localized **"Upload File"** wording & live expected results across 10 languages.
+- **Element-Driven Multi-Scenario Generator:** Detects actual recorded element types (`Upload File`, `Email`, `Password`, `Number`, `Date`, `URL`, `Select`, `Toggle`, `Button`), provides an interactive **Recorded Elements checklist**, and generates context-aware variations (including File Upload negative/boundary/security cases without irrelevant SQL Injection tests on upload-only forms).
+- **In-App Software Updater:** Check, download, and install new Testaccino releases directly from **Settings → Testaccino Software Update**.
+- **Tutorial Tips & Tricks Tab (10 Languages) & Custom Folder Icons:** Added 8 practical tips in the Tutorial window (CAPTCHA login, Self-Healing, Data-Driven suites, Headless/Parallel/Scheduler, API `tc.*` scripting, and Storage & Disk backups) plus editable folder icons in Collections.
+
+### 🚀 Improvements & 🐛 Bug Fixes
+- **Failed Step Number (`Step #N`) & Evidence Screenshots in HTML/PDF Reports:** Displays exact failing step index (`Failed at Step #N`) across HTML/PDF reports, Batch Runner, and the Report tab, and reliably persists execution screenshots into exported reports.
+- **Dedicated Project `reports/` Subfolder:** HTML & PDF report exports default to `<ProjectFolder>/reports/` alongside `.testaccino`, synchronized with the **Open Reports Folder** button.
+- **Batch Runner Progress Bar Fixes:** Fixed Light-mode progress bar visibility with semantic Passed/Failed/Running segments and automatic reset on re-runs.
+- **API Authorization & Response Viewer Fixes:** Added Bearer Token, Basic Auth, and API Key tabs, and resolved response body & assertion count mapping.
+- **UI/UX Polish, Modular Architecture & 100% 10-Language Parity:** Added theme-adaptive hard-offset selection shadow (`.card-selected-shadow`) across 7 color themes & Dark/Light/RTL modes, fixed 8 missing CSS utilities (`max-h-[85vh]`, `left-2.5`, etc.), modularized all files to `< 1,000` lines, reached **`789/789` 10-language UI phrase coverage**, and eliminated `React Error #185`.
 
 ---
 
@@ -44,7 +65,7 @@ Visit the **[Releases](../../releases/latest)** page and download the installer 
 
 ---
 
-## Key Features (`v1.3.0`)
+## Key Features (`v1.4.0`)
 
 - **Visual Web Recorder & Post-Recording Save:** Capture clicks, text inputs, dropdowns, toggles, and URL navigations directly in Chrome with 4-tier fallback selectors (`Primary TestID/ID → ARIA → CSS → XPath`). Includes a **⏹ Stop** button on the Chrome Floating Toolbar and an automatic **Save Recorded Steps** dialog to save into a **New Test Case** or an **Existing Test Case** (*Append* / *Replace*).
 - **Exploratory Testing Mode:** Evaluate each step in real time (**Pass / Fail / Blocked**), compare **Expected vs Actual Results**, log bug notes, and attach **Evidence Screenshots** directly from the Chrome Floating Bar or Desktop IDE.
@@ -79,15 +100,10 @@ Visit the **[Releases](../../releases/latest)** page and download the installer 
 
 ### 2. Windows (Windows 10 / 11 — 64-bit)
 
-#### Option A — Installer (`.exe` Setup)
-1. Download `Testaccino Setup 1.3.0.exe` from the Releases page.
+1. Download `Testaccino Setup 1.4.0.exe` from the Releases page.
 2. Double-click the installer to launch setup.
 3. **Windows SmartScreen Note:** If Windows displays *"Windows protected your PC"*, click **More info** → **Run anyway**.
 4. Follow the installation wizard (custom install directory and Desktop/Start Menu shortcuts supported).
-
-#### Option B — Portable (`.exe`)
-1. Download `Testaccino 1.3.0.exe` (Portable).
-2. Place it in any folder and double-click to run immediately without installation.
 
 ---
 
@@ -95,14 +111,14 @@ Visit the **[Releases](../../releases/latest)** page and download the installer 
 
 #### Option A — AppImage (All Distributions)
 ```bash
-chmod +x Testaccino-1.3.0.AppImage
-./Testaccino-1.3.0.AppImage
+chmod +x Testaccino-1.4.0.AppImage
+./Testaccino-1.4.0.AppImage
 ```
 *(On Ubuntu 22.04/24.04, if AppImage does not launch, install `libfuse2`: `sudo apt install libfuse2`.)*
 
 #### Option B — Debian / Ubuntu Package (`.deb`)
 ```bash
-sudo dpkg -i testaccino_1.3.0_amd64.deb
+sudo dpkg -i testaccino_1.4.0_amd64.deb
 sudo apt-get install -f
 ```
 Then open **Testaccino** from your Application Menu.
@@ -139,4 +155,5 @@ Click the **`?`** button in the Top Bar anytime to open the **Testaccino Complet
 ## License & Support
 
 Copyright © 2026 **Appyeay** — Created by **Yayang Taopik**.  
-Report bugs or request features via the **[Issues](../../issues)** tab.
+Report bugs or request features via the **[Issues](https://github.com/yaytaopik/testaccino/issues)** tab.  
+☕ **Enjoying Testaccino?** Support ongoing development at **[saweria.co/yaytaopik](https://saweria.co/yaytaopik)**.
